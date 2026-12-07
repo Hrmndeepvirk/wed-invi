@@ -1,0 +1,3 @@
+# Place background.mp3 here for the ambient wedding music
+# Recommended: soft flute / dilruba / tabla / ambient temple bells (~3-5 mins, loopable)
+# Or host on Firebase Storage and update WEDDING.music.url in src/config/wedding.ts

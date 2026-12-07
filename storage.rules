@@ -1,0 +1,27 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Gallery images — public read, no public write
+    match /gallery/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Couple photos — public read, no public write
+    match /photos/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Audio — public read
+    match /audio/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Everything else locked
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

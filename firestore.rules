@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // RSVP — anyone can create, only admin can read/update/delete
+    match /rsvp/{doc} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'attending', 'createdAt']);
+      allow read, update, delete: if false; // Use Firebase Console or Admin SDK
+    }
+
+    // Guestbook — anyone can create and read
+    match /guestbook/{doc} {
+      allow read: if true;
+      allow create: if request.resource.data.keys().hasAll(['name', 'message', 'createdAt'])
+                    && request.resource.data.message.size() <= 500;
+      allow update, delete: if false;
+    }
+
+    // Settings — read only (managed via Firebase Console)
+    match /settings/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Gallery — read only
+    match /gallery/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Events — read only
+    match /events/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Family — read only
+    match /family/{doc} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

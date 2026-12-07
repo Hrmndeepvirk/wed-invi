@@ -1,0 +1,49 @@
+name: wed_invi
+description: "Premium Punjabi Sikh Wedding Invitation — Flutter Web"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  # Requires the newer Dart SDK bundled with Flutter 3.50+.
+  sdk: ^3.14.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Firebase
+  firebase_core: ^3.6.0
+  cloud_firestore: ^5.4.4
+  firebase_analytics: ^11.3.3
+
+  # State Management
+  get: ^4.6.6
+
+  # Animations
+  flutter_animate: ^4.5.2
+
+  # UI & Fonts
+  google_fonts: ^6.2.1
+  confetti: ^0.7.0
+
+  # Utilities
+  url_launcher: ^6.3.0
+  intl: ^0.19.0
+  visibility_detector: ^0.4.0+2
+
+  # Audio
+  audioplayers: ^6.1.0
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/
+    - assets/audio/
