@@ -4,7 +4,6 @@ publish_to: 'none'
 version: 1.0.0+1
 
 environment:
-  # Requires the newer Dart SDK bundled with Flutter 3.50+.
   sdk: ^3.14.0
 
 dependencies:
